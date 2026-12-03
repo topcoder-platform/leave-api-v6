@@ -24,7 +24,7 @@ ARG NODE_VERSION
 
 # Alpine replaces older package revisions; accept updates within the build's Node major.
 RUN apk upgrade --no-cache \
-    && apk add --no-cache 'libcrypto3>=3.5.9-r1' 'libssl3>=3.5.9-r1' "nodejs-current~${NODE_VERSION%%.*}" "nodejs-current>=26.13.1-r0" "zlib>=1.4-r0" \
+    && apk add --no-cache 'libcrypto3>=3.5.9-r1' 'libssl3>=3.5.9-r1' 'nodejs-current~26.13.1' "zlib>=1.4-r0" \
     && addgroup --system --gid 10001 app \
     && adduser --system --uid 10001 --ingroup app --home /usr/src/app app
 
@@ -35,5 +35,9 @@ COPY --from=build --chown=app:app /usr/src/app/node_modules ./node_modules
 COPY --from=build --chown=app:app /usr/src/app/package.json ./package.json
 
 EXPOSE 3000
+# Public RDS roots for verified PostgreSQL connections.
+ADD --checksum=sha256:b1711d12bae51838581281e23b6cb97b1074016873b4dafc80ed14002462dd77 --chmod=0444 \
+    https://truststore.pki.rds.amazonaws.com/us-east-1/us-east-1-bundle.pem /etc/ssl/certs/rds-us-east-1.pem
+
 USER app
 CMD ["node", "dist/main.js"]
