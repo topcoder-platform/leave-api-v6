@@ -15,5 +15,8 @@
   "branch": "develop",
   "images": {
     "leave-api-v6": "leave-api-v6"
+  },
+  "imageUsers": {
+    "leave-api-v6": "app"
   }
 }
