@@ -15,5 +15,13 @@
   "branch": "develop",
   "images": {
     "leave-api-v6": "leave-api-v6"
+  },
+  "imageUsers": {
+    "leave-api-v6": "app"
+  },
+  "devJwtParameters": {
+    "leave-api-v6": [
+      "/config/common/global-appvar/JWT_ISSUER_POLICIES"
+    ]
   }
 }
