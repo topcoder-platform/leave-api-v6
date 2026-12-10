@@ -1,5 +1,11 @@
 # leave-api-v6 — Data flow and classification
 
+## Personally identifiable information (PII)
+
+**Personnel records.** A leave row associates a staff member’s user ID with dates and leave status. Creator and updater fields can identify another employee. Calendar exports containing those associations are restricted workforce PII. [schema.prisma](../prisma/schema.prisma)
+
+**Notifications.** Identity lookups handle staff names, handles and contact details for reminders and summaries. Limit recipient lists and identifiable absence schedules to the approved workforce audience. [identity.service.ts](../src/integrations/identity.service.ts) · [leave-notifications.service.ts](../src/leave/leave-notifications.service.ts)
+
 ## Data in motion
 
 Validate the staff caller and apply the calendar operation. Store the member's leave dates or the authorized holiday change. The scheduler computes the relevant date window for weekday summaries and month-end reminders. It resolves recipients and requests notification delivery separately.
